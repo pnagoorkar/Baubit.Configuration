@@ -39,7 +39,7 @@ var result = ConfigurationBuilder.CreateNew()
 
 if (result.IsSuccess)
 {
-    var value = result.Value["Database"]; // "Server=localhost"
+    var value = result.Unwrap()["Database"]; // "Server=localhost"
 }
 ```
 
@@ -58,7 +58,7 @@ var result = builder.Build();
 
 if (result.IsSuccess)
 {
-    var config = result.Value;
+    var config = result.Unwrap();
     Console.WriteLine(config.ConnectionString);
 }
 ```
@@ -195,7 +195,7 @@ Build() : Result<ConfigurationSource>
 
 ## Error Handling
 
-All operations return `Result<T>` from [FluentResults](https://github.com/altmann/FluentResults):
+All operations return `Result<T>` from [Baubit.Traceability](https://github.com/pnagoorkar/Baubit.Traceability):
 
 ```csharp
 var result = builder.Build();
@@ -254,7 +254,7 @@ var result = builder.Build();
 
 if (result.IsSuccess)
 {
-    var testConfig = result.Value;
+    var testConfig = result.Unwrap();
 }
 ```
 
@@ -280,7 +280,7 @@ var result = builder.Build();
 // Create and reuse configuration sources
 var baseSource = ConfigurationSourceBuilder.CreateNew()
                                            .WithRawJsonStrings("{\"BaseKey\":\"BaseValue\"}")
-                                           .Build().Value;
+                                           .Build().Unwrap();
 
 var builder = ConfigurationBuilder.CreateNew();
 builder.WithAdditionalConfigurationSources(baseSource);
@@ -289,7 +289,7 @@ var result = builder.Build();
 
 if (result.IsSuccess)
 {
-    var config = result.Value;
+    var config = result.Unwrap();
     var baseValue = config["BaseKey"];           // "BaseValue"
     var additionalValue = config["AdditionalKey"]; // "AdditionalValue"
 }
@@ -312,7 +312,7 @@ var result = builder.Build();
 
 if (result.IsSuccess)
 {
-    var value = result.Value["Database"]; // "Server=localhost"
+    var value = result.Unwrap()["Database"]; // "Server=localhost"
 }
 ```
 

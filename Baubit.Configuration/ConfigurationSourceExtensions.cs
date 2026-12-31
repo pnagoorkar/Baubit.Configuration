@@ -2,7 +2,6 @@
 using Baubit.Reflection;
 using Baubit.Traceability;
 using Baubit.Traceability.Exceptions;
-using FluentResults;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
@@ -160,7 +159,7 @@ namespace Baubit.Configuration
             return Result.Try(() =>
             {
                 var expandedValues = currentValues
-                    .Select(val => val.ExpandURIString().ThrowIfFailed().Value)
+                    .Select(val => val.ExpandURIString().ThrowIfFailed().Unwrap())
                     .ToList();
                     
                 property.SetValue(obj, expandedValues);
@@ -323,7 +322,7 @@ namespace Baubit.Configuration
             if (readResult?.IsSuccess != true)
                 throw new Exception($"Failed to read embedded json resource {embeddedJsonResource}");
                 
-            return readResult.Value;
+            return readResult.Value.Unwrap();
         }
 
         /// <summary>
@@ -348,9 +347,6 @@ namespace Baubit.Configuration
         }
 
         /// <summary>
-        /// Adds raw JSON strings as configuration streams.
-        /// </summary>
-        /// <param name="configurationSource">The source containing raw JSON strings.</param>
         /// Adds raw JSON strings as configuration streams.
         /// </summary>
         /// <param name="configurationSource">The source containing raw JSON strings.</param>

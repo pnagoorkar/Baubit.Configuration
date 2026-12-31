@@ -1,5 +1,5 @@
 using Baubit.Configuration.Traceability;
-using FluentResults;
+using Baubit.Traceability;
 using Microsoft.Extensions.Configuration;
 
 namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
@@ -45,9 +45,9 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.JsonUriStrings.Count);
-            Assert.Contains("https://example.com/config1.json", result.Value.JsonUriStrings);
-            Assert.Contains("https://example.com/config2.json", result.Value.JsonUriStrings);
+            Assert.Equal(2, result.Unwrap().JsonUriStrings.Count);
+            Assert.Contains("https://example.com/config1.json", result.Unwrap().JsonUriStrings);
+            Assert.Contains("https://example.com/config2.json", result.Unwrap().JsonUriStrings);
         }
 
         [Fact]
@@ -61,7 +61,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.JsonUriStrings.Count);
+            Assert.Equal(2, result.Unwrap().JsonUriStrings.Count);
         }
 
         #endregion
@@ -107,20 +107,20 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert - Verify the source was built successfully
             Assert.True(sourceResult.IsSuccess);
-            Assert.Equal(2, sourceResult.Value.EmbeddedJsonResources.Count);
-            Assert.Contains("Baubit.Configuration.Test;TestResources.config1.json", sourceResult.Value.EmbeddedJsonResources);
-            Assert.Contains("Baubit.Configuration.Test;TestResources.config2.json", sourceResult.Value.EmbeddedJsonResources);
+            Assert.Equal(2, sourceResult.Unwrap().EmbeddedJsonResources.Count);
+            Assert.Contains("Baubit.Configuration.Test;TestResources.config1.json", sourceResult.Unwrap().EmbeddedJsonResources);
+            Assert.Contains("Baubit.Configuration.Test;TestResources.config2.json", sourceResult.Unwrap().EmbeddedJsonResources);
 
             // Build configuration from the source and verify values are loaded
             var configResult = global::Baubit.Configuration.ConfigurationBuilder.CreateNew()
-                .WithAdditionalConfigurationSources(sourceResult.Value)
+                .WithAdditionalConfigurationSources(sourceResult.Unwrap())
                 .Build();
 
             Assert.True(configResult.IsSuccess);
-            Assert.Equal("EmbeddedValue1", configResult.Value["EmbeddedKey1"]);
-            Assert.Equal("42", configResult.Value["EmbeddedNumber"]);
-            Assert.Equal("EmbeddedValue2", configResult.Value["EmbeddedKey2"]);
-            Assert.Equal("True", configResult.Value["EmbeddedBoolean"]);
+            Assert.Equal("EmbeddedValue1", configResult.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("42", configResult.Unwrap()["EmbeddedNumber"]);
+            Assert.Equal("EmbeddedValue2", configResult.Unwrap()["EmbeddedKey2"]);
+            Assert.Equal("True", configResult.Unwrap()["EmbeddedBoolean"]);
         }
 
         [Fact]
@@ -134,16 +134,16 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert - Verify the source contains both resources
             Assert.True(sourceResult.IsSuccess);
-            Assert.Equal(2, sourceResult.Value.EmbeddedJsonResources.Count);
+            Assert.Equal(2, sourceResult.Unwrap().EmbeddedJsonResources.Count);
 
             // Build configuration and verify both resources were loaded
             var configResult = global::Baubit.Configuration.ConfigurationBuilder.CreateNew()
-                .WithAdditionalConfigurationSources(sourceResult.Value)
+                .WithAdditionalConfigurationSources(sourceResult.Unwrap())
                 .Build();
 
             Assert.True(configResult.IsSuccess);
-            Assert.Equal("EmbeddedValue1", configResult.Value["EmbeddedKey1"]);
-            Assert.Equal("EmbeddedValue2", configResult.Value["EmbeddedKey2"]);
+            Assert.Equal("EmbeddedValue1", configResult.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("EmbeddedValue2", configResult.Unwrap()["EmbeddedKey2"]);
         }
 
         [Fact]
@@ -156,16 +156,16 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(sourceResult.IsSuccess);
-            Assert.Single(sourceResult.Value.EmbeddedJsonResources);
+            Assert.Single(sourceResult.Unwrap().EmbeddedJsonResources);
 
             // Build configuration and verify the resource was loaded
             var configResult = global::Baubit.Configuration.ConfigurationBuilder.CreateNew()
-                .WithAdditionalConfigurationSources(sourceResult.Value)
+                .WithAdditionalConfigurationSources(sourceResult.Unwrap())
                 .Build();
 
             Assert.True(configResult.IsSuccess);
-            Assert.Equal("SourceValue", configResult.Value["SourceKey"]);
-            Assert.Equal("100", configResult.Value["SourceNumber"]);
+            Assert.Equal("SourceValue", configResult.Unwrap()["SourceKey"]);
+            Assert.Equal("100", configResult.Unwrap()["SourceNumber"]);
         }
 
         #endregion
@@ -209,9 +209,9 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.LocalSecrets.Count);
-            Assert.Contains("MyApp.Secrets.Dev", result.Value.LocalSecrets);
-            Assert.Contains("MyApp.Secrets.Prod", result.Value.LocalSecrets);
+            Assert.Equal(2, result.Unwrap().LocalSecrets.Count);
+            Assert.Contains("MyApp.Secrets.Dev", result.Unwrap().LocalSecrets);
+            Assert.Contains("MyApp.Secrets.Prod", result.Unwrap().LocalSecrets);
         }
 
         [Fact]
@@ -225,7 +225,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.LocalSecrets.Count);
+            Assert.Equal(2, result.Unwrap().LocalSecrets.Count);
         }
 
         #endregion
@@ -269,9 +269,9 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.RawJsonStrings.Count);
-            Assert.Contains("{\"Key1\":\"Value1\"}", result.Value.RawJsonStrings);
-            Assert.Contains("{\"Key2\":\"Value2\"}", result.Value.RawJsonStrings);
+            Assert.Equal(2, result.Unwrap().RawJsonStrings.Count);
+            Assert.Contains("{\"Key1\":\"Value1\"}", result.Unwrap().RawJsonStrings);
+            Assert.Contains("{\"Key2\":\"Value2\"}", result.Unwrap().RawJsonStrings);
         }
 
         [Fact]
@@ -285,7 +285,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.RawJsonStrings.Count);
+            Assert.Equal(2, result.Unwrap().RawJsonStrings.Count);
         }
 
         #endregion
@@ -300,7 +300,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"Key\":\"Value\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act
             var extensionResult = result.WithAdditionalConfigurationSources(configSource);
@@ -317,7 +317,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"Key\":\"Value\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act
             var extensionResult = failedResult.WithAdditionalConfigurationSources(configSource);
@@ -335,7 +335,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
                 .WithRawJsonStrings("{\"Key1\":\"Value1\"}")
                 .WithJsonUriStrings("file:///test.json")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act
             var result = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
@@ -345,11 +345,11 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.RawJsonStrings.Count);
-            Assert.Single(result.Value.JsonUriStrings);
-            Assert.Contains("{\"Key1\":\"Value1\"}", result.Value.RawJsonStrings);
-            Assert.Contains("{\"Key2\":\"Value2\"}", result.Value.RawJsonStrings);
-            Assert.Contains("file:///test.json", result.Value.JsonUriStrings);
+            Assert.Equal(2, result.Unwrap().RawJsonStrings.Count);
+            Assert.Single(result.Unwrap().JsonUriStrings);
+            Assert.Contains("{\"Key1\":\"Value1\"}", result.Unwrap().RawJsonStrings);
+            Assert.Contains("{\"Key2\":\"Value2\"}", result.Unwrap().RawJsonStrings);
+            Assert.Contains("file:///test.json", result.Unwrap().JsonUriStrings);
         }
 
         [Fact]
@@ -359,11 +359,11 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
             var source1 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"Key1\":\"Value1\"}")
                 .Build()
-                .Value;
+                .Unwrap();
             var source2 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithJsonUriStrings("file:///test.json")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act
             var result = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
@@ -372,8 +372,8 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Single(result.Value.RawJsonStrings);
-            Assert.Single(result.Value.JsonUriStrings);
+            Assert.Single(result.Unwrap().RawJsonStrings);
+            Assert.Single(result.Unwrap().JsonUriStrings);
         }
 
         #endregion
@@ -433,10 +433,10 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Single(result.Value.RawJsonStrings);
-            Assert.Single(result.Value.JsonUriStrings);
-            Assert.Contains("{\"SourceKey\":\"SourceValue\"}", result.Value.RawJsonStrings);
-            Assert.Contains("file:///external.json", result.Value.JsonUriStrings);
+            Assert.Single(result.Unwrap().RawJsonStrings);
+            Assert.Single(result.Unwrap().JsonUriStrings);
+            Assert.Contains("{\"SourceKey\":\"SourceValue\"}", result.Unwrap().RawJsonStrings);
+            Assert.Contains("file:///external.json", result.Unwrap().JsonUriStrings);
         }
 
         [Fact]
@@ -458,8 +458,8 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert - Should succeed with only the original raw JSON string
             Assert.True(result.IsSuccess);
-            Assert.Single(result.Value.RawJsonStrings);
-            Assert.Contains("{\"Key\":\"Value\"}", result.Value.RawJsonStrings);
+            Assert.Single(result.Unwrap().RawJsonStrings);
+            Assert.Contains("{\"Key\":\"Value\"}", result.Unwrap().RawJsonStrings);
         }
 
         #endregion
@@ -477,7 +477,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(buildResult.IsSuccess);
-            Assert.NotNull(buildResult.Value);
+            Assert.NotNull(buildResult.Unwrap());
         }
 
         [Fact]
@@ -505,18 +505,18 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert - Verify source built successfully
             Assert.True(sourceResult.IsSuccess);
-            Assert.Single(sourceResult.Value.RawJsonStrings);
-            Assert.Single(sourceResult.Value.EmbeddedJsonResources);
+            Assert.Single(sourceResult.Unwrap().RawJsonStrings);
+            Assert.Single(sourceResult.Unwrap().EmbeddedJsonResources);
 
             // Build configuration and verify all sources were loaded
             var configResult = global::Baubit.Configuration.ConfigurationBuilder.CreateNew()
-                .WithAdditionalConfigurationSources(sourceResult.Value)
+                .WithAdditionalConfigurationSources(sourceResult.Unwrap())
                 .Build();
 
             Assert.True(configResult.IsSuccess);
-            Assert.Equal("RawValue", configResult.Value["RawKey"]);
-            Assert.Equal("EmbeddedValue1", configResult.Value["EmbeddedKey1"]);
-            Assert.Equal("42", configResult.Value["EmbeddedNumber"]);
+            Assert.Equal("RawValue", configResult.Unwrap()["RawKey"]);
+            Assert.Equal("EmbeddedValue1", configResult.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("42", configResult.Unwrap()["EmbeddedNumber"]);
         }
 
         [Fact]
@@ -528,10 +528,10 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Empty(result.Value.RawJsonStrings);
-            Assert.Empty(result.Value.JsonUriStrings);
-            Assert.Empty(result.Value.EmbeddedJsonResources);
-            Assert.Empty(result.Value.LocalSecrets);
+            Assert.Empty(result.Unwrap().RawJsonStrings);
+            Assert.Empty(result.Unwrap().JsonUriStrings);
+            Assert.Empty(result.Unwrap().EmbeddedJsonResources);
+            Assert.Empty(result.Unwrap().LocalSecrets);
         }
 
         #endregion
@@ -545,7 +545,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
             var existingSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"ExistingKey\":\"ExistingValue\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             var externalConfig = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
@@ -564,23 +564,23 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert - Verify source was built successfully
             Assert.True(sourceResult.IsSuccess);
-            Assert.Equal(2, sourceResult.Value.RawJsonStrings.Count); // Original + Existing
-            Assert.Equal(2, sourceResult.Value.EmbeddedJsonResources.Count); // config1 + config2 from external
-            Assert.Contains("{\"Key1\":\"Value1\"}", sourceResult.Value.RawJsonStrings);
-            Assert.Contains("{\"ExistingKey\":\"ExistingValue\"}", sourceResult.Value.RawJsonStrings);
+            Assert.Equal(2, sourceResult.Unwrap().RawJsonStrings.Count); // Original + Existing
+            Assert.Equal(2, sourceResult.Unwrap().EmbeddedJsonResources.Count); // config1 + config2 from external
+            Assert.Contains("{\"Key1\":\"Value1\"}", sourceResult.Unwrap().RawJsonStrings);
+            Assert.Contains("{\"ExistingKey\":\"ExistingValue\"}", sourceResult.Unwrap().RawJsonStrings);
 
             // Build configuration from the source and verify embedded resources were loaded
             var configResult = global::Baubit.Configuration.ConfigurationBuilder.CreateNew()
-                .WithAdditionalConfigurationSources(sourceResult.Value)
+                .WithAdditionalConfigurationSources(sourceResult.Unwrap())
                 .Build();
 
             Assert.True(configResult.IsSuccess);
-            Assert.Equal("Value1", configResult.Value["Key1"]);
-            Assert.Equal("ExistingValue", configResult.Value["ExistingKey"]);
-            Assert.Equal("EmbeddedValue1", configResult.Value["EmbeddedKey1"]);
-            Assert.Equal("42", configResult.Value["EmbeddedNumber"]);
-            Assert.Equal("EmbeddedValue2", configResult.Value["EmbeddedKey2"]);
-            Assert.Equal("True", configResult.Value["EmbeddedBoolean"]);
+            Assert.Equal("Value1", configResult.Unwrap()["Key1"]);
+            Assert.Equal("ExistingValue", configResult.Unwrap()["ExistingKey"]);
+            Assert.Equal("EmbeddedValue1", configResult.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("42", configResult.Unwrap()["EmbeddedNumber"]);
+            Assert.Equal("EmbeddedValue2", configResult.Unwrap()["EmbeddedKey2"]);
+            Assert.Equal("True", configResult.Unwrap()["EmbeddedBoolean"]);
         }
 
         [Fact]
@@ -605,7 +605,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
         {
             // Arrange
             var executionCount = 0;
-            var builder = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew().Unwrap();
             
             // Force a failure
             builder.Dispose();
@@ -631,7 +631,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
         public void AllExtensions_WithDisposedBuilder_ShouldReturnConfigurationBuilderDisposed()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew().Unwrap();
             builder.Dispose();
             var disposedResult = Result.Ok(builder);
 
@@ -677,10 +677,10 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.RawJsonStrings.Count);
-            Assert.Equal(2, result.Value.JsonUriStrings.Count);
-            Assert.Equal(2, result.Value.EmbeddedJsonResources.Count);
-            Assert.Equal(2, result.Value.LocalSecrets.Count);
+            Assert.Equal(2, result.Unwrap().RawJsonStrings.Count);
+            Assert.Equal(2, result.Unwrap().JsonUriStrings.Count);
+            Assert.Equal(2, result.Unwrap().EmbeddedJsonResources.Count);
+            Assert.Equal(2, result.Unwrap().LocalSecrets.Count);
         }
 
         [Fact]
@@ -690,12 +690,12 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
             var baseSource1 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"Base1\":\"Value1\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             var baseSource2 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithJsonUriStrings("file:///base2.json")
                 .Build()
-                .Value;
+                .Unwrap();
 
             var externalConfig = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
@@ -715,10 +715,10 @@ namespace Baubit.Configuration.Test.ConfigurationSourceBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(2, result.Value.RawJsonStrings.Count); // Main + Base1
-            Assert.Single(result.Value.JsonUriStrings); // Base2
-            Assert.Single(result.Value.EmbeddedJsonResources); // External
-            Assert.Single(result.Value.LocalSecrets); // Main
+            Assert.Equal(2, result.Unwrap().RawJsonStrings.Count); // Main + Base1
+            Assert.Single(result.Unwrap().JsonUriStrings); // Base2
+            Assert.Single(result.Unwrap().EmbeddedJsonResources); // External
+            Assert.Single(result.Unwrap().LocalSecrets); // Main
         }
 
         #endregion

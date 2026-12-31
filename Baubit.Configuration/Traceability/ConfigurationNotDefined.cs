@@ -10,7 +10,7 @@ namespace Baubit.Configuration.Traceability
     /// This reason is typically returned when using methods like <see cref="ConfigurationBuilder.WithAdditionalConfigurationsFrom"/>
     /// and the provided configuration does not contain a "configuration" section.
     /// </remarks>
-    public class ConfigurationNotDefined : AReason
+    public class ConfigurationNotDefined : Reason
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ConfigurationNotDefined"/> class.

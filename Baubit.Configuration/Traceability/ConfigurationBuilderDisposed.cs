@@ -2,7 +2,7 @@
 
 namespace Baubit.Configuration.Traceability
 {
-    public class ConfigurationBuilderDisposed : AReason
+    public class ConfigurationBuilderDisposed : Reason
     {
     }
 }

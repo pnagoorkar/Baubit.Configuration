@@ -1,6 +1,5 @@
 ﻿using Baubit.Configuration.Traceability;
 using Baubit.Traceability;
-using FluentResults;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
@@ -49,7 +48,7 @@ namespace Baubit.Configuration
         /// A <see cref="Result{T}"/> containing an empty <see cref="ConfigurationSource"/> if successful.
         /// </returns>
         /// <exception cref="Exception">
-        /// Throws if the build operation fails (via <see cref="Result{T}.ThrowIfFailed"/>).
+        /// Throws if the build operation fails (via <c>ThrowIfFailed</c>).
         /// </exception>
         public static Result<ConfigurationSource> BuildEmpty() => CreateNew().Bind(configSourceBuilder => configSourceBuilder.Build()).ThrowIfFailed();
 
@@ -75,7 +74,7 @@ namespace Baubit.Configuration
         /// </remarks>
         public Result<ConfigurationSourceBuilder> WithJsonUriStrings(params string[] jsonUriStrings)
         {
-            return Result.FailIf(_isDisposed, new Error(string.Empty))
+            return Result.FailIf(_isDisposed, new DefaultError(string.Empty))
                          .AddReasonIfFailed(new ConfigurationBuilderDisposed())
                          .Bind(() => Result.Try(() => JsonUriStrings.AddRange(jsonUriStrings)))
                          .Bind(() => Result.Ok(this));
@@ -96,7 +95,7 @@ namespace Baubit.Configuration
         /// </remarks>
         public Result<ConfigurationSourceBuilder> WithEmbeddedJsonResources(params string[] embeddedJsonResources)
         {
-            return Result.FailIf(_isDisposed, new Error(string.Empty))
+            return Result.FailIf(_isDisposed, new DefaultError(string.Empty))
                          .AddReasonIfFailed(new ConfigurationBuilderDisposed())
                          .Bind(() => Result.Try(() => EmbeddedJsonResources.AddRange(embeddedJsonResources)))
                          .Bind(() => Result.Ok(this));
@@ -117,7 +116,7 @@ namespace Baubit.Configuration
         /// </remarks>
         public Result<ConfigurationSourceBuilder> WithLocalSecrets(params string[] localSecrets)
         {
-            return Result.FailIf(_isDisposed, new Error(string.Empty))
+            return Result.FailIf(_isDisposed, new DefaultError(string.Empty))
                          .AddReasonIfFailed(new ConfigurationBuilderDisposed())
                          .Bind(() => Result.Try(() => LocalSecrets.AddRange(localSecrets)))
                          .Bind(() => Result.Ok(this));
@@ -138,7 +137,7 @@ namespace Baubit.Configuration
         /// </remarks>
         public Result<ConfigurationSourceBuilder> WithRawJsonStrings(params string[] rawJsonStrings)
         {
-            return Result.FailIf(_isDisposed, new Error(string.Empty))
+            return Result.FailIf(_isDisposed, new DefaultError(string.Empty))
                          .AddReasonIfFailed(new ConfigurationBuilderDisposed())
                          .Bind(() => Result.Try(() => RawJsonStrings.AddRange(rawJsonStrings)))
                          .Bind(() => Result.Ok(this));
@@ -170,7 +169,7 @@ namespace Baubit.Configuration
         /// var existingSource = ConfigurationSourceBuilder.CreateNew()
         ///     .Bind(b => b.WithRawJsonStrings("{\"Key\":\"Value\"}"))
         ///     .Bind(b => b.Build())
-        ///     .Value;
+        ///     .Unwrap();
         /// 
         /// var result = builder.WithAdditionalConfigurationSources(existingSource);
         /// </code>
@@ -232,12 +231,12 @@ namespace Baubit.Configuration
         /// </example>
         public Result<ConfigurationSourceBuilder> WithAdditionalConfigurationSourcesFrom(params IConfiguration[] configurations)
         {
-            return WithAdditionalConfigurationSources(configurations.Select(configuration => GetObjectConfigurationSourceOrDefault(configuration).ThrowIfFailed().Value).ToArray());
+            return WithAdditionalConfigurationSources(configurations.Select(configuration => GetObjectConfigurationSourceOrDefault(configuration).ThrowIfFailed().Unwrap()).ToArray());
         }
 
         private static Result<ConfigurationSource> GetObjectConfigurationSourceOrDefault(IConfiguration configuration)
         {
-            return Result.Ok(GetObjectConfigurationSourceSection(configuration).ValueOrDefault?.Get<ConfigurationSource>() ?? BuildEmpty().Value);
+            return Result.Ok(GetObjectConfigurationSourceSection(configuration).ValueOrDefault?.Get<ConfigurationSource>() ?? BuildEmpty().Unwrap());
         }
 
         private static Result<IConfigurationSection> GetObjectConfigurationSourceSection(IConfiguration configurationSection)
@@ -263,7 +262,7 @@ namespace Baubit.Configuration
         /// </remarks>
         public Result<ConfigurationSource> Build()
         {
-            return Result.FailIf(_isDisposed, new Error(string.Empty))
+            return Result.FailIf(_isDisposed, new DefaultError(string.Empty))
                          .AddReasonIfFailed(new ConfigurationBuilderDisposed())
                          .Bind(() => Result.Try(() => new ConfigurationSource(RawJsonStrings.ToList(), JsonUriStrings.ToList(), EmbeddedJsonResources.ToList(), LocalSecrets.ToList())))
                          .Bind(configSource => Result.Try(() => { Dispose(); return configSource; }));

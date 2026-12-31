@@ -1,6 +1,6 @@
 using Baubit.Configuration.Traceability;
 using Baubit.Validation;
-using FluentResults;
+using Baubit.Traceability;
 using Microsoft.Extensions.Configuration;
 
 namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
@@ -135,10 +135,10 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("EmbeddedValue1", result.Value["EmbeddedKey1"]);
-            Assert.Equal("42", result.Value["EmbeddedNumber"]);
-            Assert.Equal("EmbeddedValue2", result.Value["EmbeddedKey2"]);
-            Assert.Equal("True", result.Value["EmbeddedBoolean"]);
+            Assert.Equal("EmbeddedValue1", result.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("42", result.Unwrap()["EmbeddedNumber"]);
+            Assert.Equal("EmbeddedValue2", result.Unwrap()["EmbeddedKey2"]);
+            Assert.Equal("True", result.Unwrap()["EmbeddedBoolean"]);
         }
 
         [Fact]
@@ -151,8 +151,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("EmbeddedValue1", result.Value["EmbeddedKey1"]);
-            Assert.Equal("42", result.Value["EmbeddedNumber"]);
+            Assert.Equal("EmbeddedValue1", result.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("42", result.Unwrap()["EmbeddedNumber"]);
         }
 
         [Fact]
@@ -166,8 +166,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("EmbeddedValue1", result.Value["EmbeddedKey1"]);
-            Assert.Equal("EmbeddedValue2", result.Value["EmbeddedKey2"]);
+            Assert.Equal("EmbeddedValue1", result.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("EmbeddedValue2", result.Unwrap()["EmbeddedKey2"]);
         }
 
         #endregion
@@ -256,7 +256,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("TestValue", result.Value["TestKey"]);
+            Assert.Equal("TestValue", result.Unwrap()["TestKey"]);
         }
 
         [Fact]
@@ -269,8 +269,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("Value2", result.Value["Key2"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("Value2", result.Unwrap()["Key2"]);
         }
 
         #endregion
@@ -325,8 +325,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("MainValue", result.Value["MainKey"]);
-            Assert.Equal("AdditionalValue", result.Value["AdditionalKey"]);
+            Assert.Equal("MainValue", result.Unwrap()["MainKey"]);
+            Assert.Equal("AdditionalValue", result.Unwrap()["AdditionalKey"]);
         }
 
         #endregion
@@ -385,7 +385,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("SourceValue", result.Value["SourceKey"]);
+            Assert.Equal("SourceValue", result.Unwrap()["SourceKey"]);
         }
 
         #endregion
@@ -400,7 +400,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"Key\":\"Value\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act
             var extensionResult = result.WithAdditionalConfigurationSources(configSource);
@@ -417,7 +417,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"Key\":\"Value\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act
             var extensionResult = failedResult.WithAdditionalConfigurationSources(configSource);
@@ -434,7 +434,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"SourceKey\":\"SourceValue\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act
             var result = global::Baubit.Configuration.ConfigurationBuilder.CreateNew()
@@ -444,8 +444,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("BuilderValue", result.Value["BuilderKey"]);
-            Assert.Equal("SourceValue", result.Value["SourceKey"]);
+            Assert.Equal("BuilderValue", result.Unwrap()["BuilderKey"]);
+            Assert.Equal("SourceValue", result.Unwrap()["SourceKey"]);
         }
 
         #endregion
@@ -504,7 +504,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Server=localhost", result.Value["Database"]);
+            Assert.Equal("Server=localhost", result.Unwrap()["Database"]);
         }
 
         #endregion
@@ -522,7 +522,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(buildResult.IsSuccess);
-            Assert.NotNull(buildResult.Value);
+            Assert.NotNull(buildResult.Unwrap());
         }
 
         [Fact]
@@ -549,7 +549,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value", result.Value["Key"]);
+            Assert.Equal("Value", result.Unwrap()["Key"]);
         }
 
         #endregion
@@ -615,8 +615,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(buildResult.IsSuccess);
-            Assert.NotNull(buildResult.Value);
-            Assert.IsType<TestConfiguration>(buildResult.Value);
+            Assert.NotNull(buildResult.Unwrap());
+            Assert.IsType<TestConfiguration>(buildResult.Unwrap());
         }
 
         [Fact]
@@ -637,7 +637,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
         public void Generic_Build_WithValidJson_ShouldPopulateConfiguration()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder<TestConfiguration>.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder<TestConfiguration>.CreateNew().Unwrap();
 
             // Act
             var result = builder.WithRawJsonStrings("{\"TestValue\":\"TestData\",\"TestNumber\":42}")
@@ -645,8 +645,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("TestData", result.Value.TestValue);
-            Assert.Equal(42, result.Value.TestNumber);
+            Assert.Equal("TestData", result.Unwrap().TestValue);
+            Assert.Equal(42, result.Unwrap().TestNumber);
         }
 
         [Fact]
@@ -654,7 +654,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
         {
             // Arrange
             var validator = new FailingValidator();
-            var builder = global::Baubit.Configuration.ConfigurationBuilder<TestConfiguration>.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder<TestConfiguration>.CreateNew().Unwrap();
 
             // Act
             var result = builder.WithRawJsonStrings("{\"TestValue\":\"TestData\"}")
@@ -684,7 +684,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .WithRawJsonStrings("{\"SourceKey\":\"SourceValue\"}")
                 .Build()
-                .Value;
+                .Unwrap();
 
             // Act - Test all extension methods including embedded resources
             var result = global::Baubit.Configuration.ConfigurationBuilder.CreateNew()
@@ -696,11 +696,11 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("EmbeddedValue1", result.Value["EmbeddedKey1"]);
-            Assert.Equal("42", result.Value["EmbeddedNumber"]);
-            Assert.Equal("AdditionalValue", result.Value["AdditionalKey"]);
-            Assert.Equal("SourceValue", result.Value["SourceKey"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("EmbeddedValue1", result.Unwrap()["EmbeddedKey1"]);
+            Assert.Equal("42", result.Unwrap()["EmbeddedNumber"]);
+            Assert.Equal("AdditionalValue", result.Unwrap()["AdditionalKey"]);
+            Assert.Equal("SourceValue", result.Unwrap()["SourceKey"]);
         }
 
         [Fact]
@@ -708,7 +708,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
         {
             // Arrange
             var validator = new PassingValidator();
-            var builder = global::Baubit.Configuration.ConfigurationBuilder<TestConfiguration>.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder<TestConfiguration>.CreateNew().Unwrap();
 
             // Act
             var result = builder.WithRawJsonStrings("{\"TestValue\":\"FluentTest\",\"TestNumber\":99}")
@@ -717,8 +717,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("FluentTest", result.Value.TestValue);
-            Assert.Equal(99, result.Value.TestNumber);
+            Assert.Equal("FluentTest", result.Unwrap().TestValue);
+            Assert.Equal(99, result.Unwrap().TestNumber);
         }
 
         [Fact]
@@ -743,7 +743,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
         {
             // Arrange
             var executionCount = 0;
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             
             // Force a failure by disposing
             builder.Dispose();
@@ -770,7 +770,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilderExtensions
         public void AllExtensions_WithDisposedBuilder_ShouldReturnConfigurationBuilderDisposed()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             builder.Dispose();
             var disposedResult = Result.Ok(builder);
 

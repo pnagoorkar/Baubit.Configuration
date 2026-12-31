@@ -10,7 +10,7 @@ namespace Baubit.Configuration.Traceability
     /// This reason is typically returned when using methods like <see cref="ConfigurationSourceBuilder.WithAdditionalConfigurationSourcesFrom"/>
     /// and the provided configuration does not contain a "configurationSource" section.
     /// </remarks>
-    public class ConfigurationSourceNotDefined : AReason
+    public class ConfigurationSourceNotDefined : Reason
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ConfigurationSourceNotDefined"/> class.

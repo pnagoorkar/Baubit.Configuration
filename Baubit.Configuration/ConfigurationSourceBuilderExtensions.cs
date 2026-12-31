@@ -1,4 +1,4 @@
-﻿using FluentResults;
+﻿using Baubit.Traceability;
 using Microsoft.Extensions.Configuration;
 
 namespace Baubit.Configuration
@@ -206,7 +206,7 @@ namespace Baubit.Configuration
         /// var existingSource = ConfigurationSourceBuilder.CreateNew()
         ///     .WithRawJsonStrings("{\"Key\":\"Value\"}")
         ///     .Build()
-        ///     .Value;
+        ///     .Unwrap();
         /// 
         /// var result = ConfigurationSourceBuilder.CreateNew()
         ///     .WithAdditionalConfigurationSources(existingSource)
@@ -293,7 +293,7 @@ namespace Baubit.Configuration
         /// 
         /// if (result.IsSuccess)
         /// {
-        ///     var configSource = result.Value;
+        ///     var configSource = result.Unwrap();
         ///     // Use the configuration source...
         /// }
         /// </code>
