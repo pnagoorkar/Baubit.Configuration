@@ -1,7 +1,6 @@
 ﻿using Baubit.Configuration.Traceability;
 using Baubit.Traceability;
 using Baubit.Validation;
-using FluentResults;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
@@ -31,7 +30,7 @@ namespace Baubit.Configuration
     /// 
     /// if (result.IsSuccess)
     /// {
-    ///     var config = result.Value;
+    ///     var config = result.Unwrap();
     ///     var value = config["Key"];
     /// }
     /// </code>
@@ -57,7 +56,7 @@ namespace Baubit.Configuration
         /// </summary>
         protected ConfigurationBuilder()
         {
-            _configurationSourceBuilder = ConfigurationSourceBuilder.CreateNew().Value;
+            _configurationSourceBuilder = ConfigurationSourceBuilder.CreateNew().Unwrap();
         }
 
         /// <summary>
@@ -71,7 +70,7 @@ namespace Baubit.Configuration
         /// var builderResult = ConfigurationBuilder.CreateNew();
         /// if (builderResult.IsSuccess)
         /// {
-        ///     var builder = builderResult.Value;
+        ///     var builder = builderResult.Unwrap();
         ///     // Use the builder...
         /// }
         /// </code>
@@ -314,7 +313,7 @@ namespace Baubit.Configuration
         /// var baseSource = ConfigurationSourceBuilder.CreateNew()
         ///     .Bind(b => b.WithRawJsonStrings("{\"BaseKey\":\"BaseValue\"}"))
         ///     .Bind(b => b.Build())
-        ///     .Value;
+        ///     .Unwrap();
         /// 
         /// var result = ConfigurationBuilder.CreateNew()
         ///     .Bind(b => b.WithAdditionalConfigurationSources(baseSource))
@@ -362,7 +361,7 @@ namespace Baubit.Configuration
         /// </example>
         public Result<ConfigurationBuilder> WithAdditionalConfigurationsFrom(params IConfiguration[] configurations)
         {
-            return WithAdditionalConfigurations(configurations.Select(configuration => GetObjectConfigurationOrDefault(configuration).ThrowIfFailed().Value).ToArray());
+            return WithAdditionalConfigurations(configurations.Select(configuration => GetObjectConfigurationOrDefault(configuration).ThrowIfFailed().Unwrap()).ToArray());
         }
 
         private static Result<IConfigurationSection> GetObjectConfigurationOrDefault(IConfiguration configuration)
@@ -408,7 +407,7 @@ namespace Baubit.Configuration
         /// 
         /// if (result.IsSuccess)
         /// {
-        ///     var config = result.Value;
+        ///     var config = result.Unwrap();
         ///     Console.WriteLine(config["Key"]); // Outputs: Value
         /// }
         /// </code>
@@ -429,7 +428,7 @@ namespace Baubit.Configuration
         /// </returns>
         private Result FailIfDisposed()
         {
-            return Result.FailIf(_isDisposed, new Error(string.Empty))
+            return Result.FailIf(_isDisposed, new DefaultError(string.Empty))
                          .AddReasonIfFailed(new ConfigurationBuilderDisposed());
         }
 
@@ -505,7 +504,7 @@ namespace Baubit.Configuration
     /// 
     /// if (result.IsSuccess)
     /// {
-    ///     var config = result.Value;
+    ///     var config = result.Unwrap();
     ///     Console.WriteLine(config.DatabaseConnection);
     /// }
     /// </code>
@@ -525,7 +524,7 @@ namespace Baubit.Configuration
         /// var builderResult = ConfigurationBuilder&lt;MyConfiguration&gt;.CreateNew();
         /// if (builderResult.IsSuccess)
         /// {
-        ///     var builder = builderResult.Value;
+        ///     var builder = builderResult.Unwrap();
         ///     // Use the builder...
         /// }
         /// </code>
@@ -606,7 +605,7 @@ namespace Baubit.Configuration
         /// 
         /// if (result.IsSuccess)
         /// {
-        ///     var config = result.Value;
+        ///     var config = result.Unwrap();
         ///     // LogPath will have ${HOME} expanded to actual home directory
         ///     Console.WriteLine(config.LogPath); // e.g., "/home/user/logs"
         /// }

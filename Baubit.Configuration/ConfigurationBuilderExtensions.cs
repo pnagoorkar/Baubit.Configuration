@@ -1,5 +1,5 @@
 ﻿using Baubit.Validation;
-using FluentResults;
+using Baubit.Traceability;
 using Microsoft.Extensions.Configuration;
 
 namespace Baubit.Configuration
@@ -283,7 +283,7 @@ namespace Baubit.Configuration
         /// var baseSource = ConfigurationSourceBuilder.CreateNew()
         ///     .WithRawJsonStrings("{\"BaseKey\":\"BaseValue\"}")
         ///     .Build()
-        ///     .Value;
+        ///     .Unwrap();
         /// 
         /// var result = ConfigurationBuilder.CreateNew()
         ///     .WithAdditionalConfigurationSources(baseSource)
@@ -364,7 +364,7 @@ namespace Baubit.Configuration
         /// 
         /// if (result.IsSuccess)
         /// {
-        ///     var config = result.Value;
+        ///     var config = result.Unwrap();
         ///     Console.WriteLine(config["Key"]); // Outputs: Value
         /// }
         /// </code>
@@ -458,7 +458,7 @@ namespace Baubit.Configuration
         /// 
         /// if (result.IsSuccess)
         /// {
-        ///     var config = result.Value;
+        ///     var config = result.Unwrap();
         ///     Console.WriteLine(config.Port); // Outputs: 8080
         /// }
         /// </code>

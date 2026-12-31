@@ -1,5 +1,5 @@
 ﻿using Baubit.Validation;
-using FluentResults;
+using Baubit.Traceability;
 
 namespace Baubit.Configuration.Validation
 {

@@ -55,7 +55,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
+            Assert.NotNull(result.Unwrap());
         }
 
         [Fact]
@@ -74,7 +74,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("TestValue", result.Value["TestKey"]);
+            Assert.Equal("TestValue", result.Unwrap()["TestKey"]);
         }
 
         [Fact]
@@ -97,8 +97,8 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("Value2", result.Value["Key2"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("Value2", result.Unwrap()["Key2"]);
         }
 
         [Fact]
@@ -124,8 +124,8 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("SourceValue", result.Value["SourceKey"]);
-            Assert.Equal("AdditionalValue", result.Value["AdditionalKey"]);
+            Assert.Equal("SourceValue", result.Unwrap()["SourceKey"]);
+            Assert.Equal("AdditionalValue", result.Unwrap()["AdditionalKey"]);
         }
 
         [Fact]
@@ -144,7 +144,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value", result.Value["Key"]);
+            Assert.Equal("Value", result.Unwrap()["Key"]);
         }
 
         [Fact]
@@ -171,9 +171,9 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("Value2", result.Value["Key2"]);
-            Assert.Equal("Value3", result.Value["Key3"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("Value2", result.Unwrap()["Key2"]);
+            Assert.Equal("Value3", result.Unwrap()["Key3"]);
         }
 
         [Fact]
@@ -192,7 +192,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value", result.Value["Key"]);
+            Assert.Equal("Value", result.Unwrap()["Key"]);
         }
 
         #endregion
@@ -210,7 +210,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Null(result.Value);
+            Assert.Null(result.Unwrap());
         }
 
         [Fact]
@@ -246,7 +246,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
                 // Assert
                 Assert.True(result.IsSuccess);
-                Assert.Equal($"{testVarValue}/config", result.Value.StringUri);
+                Assert.Equal($"{testVarValue}/config", result.Unwrap().StringUri);
             }
             finally
             {
@@ -278,9 +278,9 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
                 // Assert
                 Assert.True(result.IsSuccess);
-                Assert.Equal(2, result.Value.ListUri!.Count);
-                Assert.Equal($"{testVarValue}/path1", result.Value.ListUri[0]);
-                Assert.Equal($"{testVarValue}/path2", result.Value.ListUri[1]);
+                Assert.Equal(2, result.Unwrap().ListUri!.Count);
+                Assert.Equal($"{testVarValue}/path1", result.Unwrap().ListUri[0]);
+                Assert.Equal($"{testVarValue}/path2", result.Unwrap().ListUri[1]);
             }
             finally
             {
@@ -302,7 +302,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Empty(result.Value.ListUri!);
+            Assert.Empty(result.Unwrap().ListUri!);
         }
 
         [Fact]
@@ -369,7 +369,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Null(result.Value.StringUri);
+            Assert.Null(result.Unwrap().StringUri);
         }
 
         [Fact]
@@ -386,7 +386,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(string.Empty, result.Value.StringUri);
+            Assert.Equal(string.Empty, result.Unwrap().StringUri);
         }
 
         [Fact]
@@ -410,7 +410,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
                 // Assert
                 Assert.True(result.IsSuccess);
-                Assert.Equal("Value1/middle/Value2", result.Value.StringUri);
+                Assert.Equal("Value1/middle/Value2", result.Unwrap().StringUri);
             }
             finally
             {
@@ -433,7 +433,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("/config/path", result.Value.StringUri);
+            Assert.Equal("/config/path", result.Unwrap().StringUri);
         }
 
         #endregion
@@ -464,7 +464,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
                 // Assert
                 Assert.True(result.IsSuccess);
-                Assert.Equal("FileValue", result.Value["FileKey"]);
+                Assert.Equal("FileValue", result.Unwrap()["FileKey"]);
             }
             finally
             {
@@ -489,7 +489,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value", result.Value["Key"]);
+            Assert.Equal("Value", result.Unwrap()["Key"]);
         }
 
         [Fact]
@@ -537,8 +537,8 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
                 // Assert
                 Assert.True(result.IsSuccess);
-                Assert.Equal("Value1", result.Value["Key1"]);
-                Assert.Equal("Value2", result.Value["Key2"]);
+                Assert.Equal("Value1", result.Unwrap()["Key1"]);
+                Assert.Equal("Value2", result.Unwrap()["Key2"]);
             }
             finally
             {
@@ -578,8 +578,8 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Server=localhost;Database=Test;", result.Value["Database:ConnectionString"]);
-            Assert.Equal("Information", result.Value["Logging:LogLevel:Default"]);
+            Assert.Equal("Server=localhost;Database=Test;", result.Unwrap()["Database:ConnectionString"]);
+            Assert.Equal("Information", result.Unwrap()["Logging:LogLevel:Default"]);
         }
 
         [Fact]
@@ -653,9 +653,9 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
                 // Assert
                 Assert.True(result.IsSuccess);
-                Assert.Equal("RawValue", result.Value["RawKey"]);
-                Assert.Equal("FileValue", result.Value["FileKey"]);
-                Assert.Equal("AdditionalValue", result.Value["AdditionalKey"]);
+                Assert.Equal("RawValue", result.Unwrap()["RawKey"]);
+                Assert.Equal("FileValue", result.Unwrap()["FileKey"]);
+                Assert.Equal("AdditionalValue", result.Unwrap()["AdditionalKey"]);
             }
             finally
             {
@@ -713,7 +713,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("SecondValue", result.Value["SharedKey"]);
+            Assert.Equal("SecondValue", result.Unwrap()["SharedKey"]);
         }
 
         #endregion
@@ -738,8 +738,8 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value0", result.Value["Key0"]);
-            Assert.Equal("Value999", result.Value["Key999"]);
+            Assert.Equal("Value0", result.Unwrap()["Key0"]);
+            Assert.Equal("Value999", result.Unwrap()["Key999"]);
         }
 
         [Fact]
@@ -759,7 +759,7 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value with ???? and �mojis ??", result.Value["Key"]);
+            Assert.Equal("Value with ???? and �mojis ??", result.Unwrap()["Key"]);
         }
 
         [Fact]
@@ -783,9 +783,9 @@ namespace Baubit.Configuration.Test.ConfigurationSourceExtensions
 
                 // Assert
                 Assert.True(result.IsSuccess);
-                Assert.Equal("expanded/path", result.Value.StringUri);
-                Assert.Equal("expanded/list", result.Value.ListUri![0]);
-                Assert.Equal("should not change", result.Value.NonUriString);
+                Assert.Equal("expanded/path", result.Unwrap().StringUri);
+                Assert.Equal("expanded/list", result.Unwrap().ListUri![0]);
+                Assert.Equal("should not change", result.Unwrap().NonUriString);
             }
             finally
             {

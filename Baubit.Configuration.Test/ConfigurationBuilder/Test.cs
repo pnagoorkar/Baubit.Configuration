@@ -1,6 +1,6 @@
 using Baubit.Configuration.Traceability;
 using Baubit.Validation;
-using FluentResults;
+using Baubit.Traceability;
 using Microsoft.Extensions.Configuration;
 
 namespace Baubit.Configuration.Test.ConfigurationBuilder
@@ -64,7 +64,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
+            Assert.NotNull(result.Unwrap());
         }
 
         [Fact]
@@ -75,7 +75,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
             var result2 = global::Baubit.Configuration.ConfigurationBuilder.CreateNew();
 
             // Assert
-            Assert.NotSame(result1.Value, result2.Value);
+            Assert.NotSame(result1.Unwrap(), result2.Unwrap());
         }
 
         #endregion
@@ -86,7 +86,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithRawJsonStrings_ShouldAddSingleJsonString()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var jsonString = "{\"TestValue\":\"value\"}";
 
             // Act
@@ -94,14 +94,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Same(builder, result.Value);
+            Assert.Same(builder, result.Unwrap());
         }
 
         [Fact]
         public void WithRawJsonStrings_ShouldAddMultipleJsonStrings()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var json1 = "{\"Key1\":\"value1\"}";
             var json2 = "{\"Key2\":\"value2\"}";
 
@@ -110,14 +110,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Same(builder, result.Value);
+            Assert.Same(builder, result.Unwrap());
         }
 
         [Fact]
         public void WithRawJsonStrings_CalledMultipleTimes_ShouldAccumulate()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var json1 = "{\"Key1\":\"value1\"}";
             var json2 = "{\"Key2\":\"value2\"}";
 
@@ -133,7 +133,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithRawJsonStrings_AfterDispose_ShouldFail()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             builder.Dispose();
 
             // Act
@@ -152,7 +152,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithJsonUriStrings_ShouldAddSingleUri()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var uri = "https://example.com/config.json";
 
             // Act
@@ -160,14 +160,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Same(builder, result.Value);
+            Assert.Same(builder, result.Unwrap());
         }
 
         [Fact]
         public void WithJsonUriStrings_ShouldAddMultipleUris()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var uri1 = "https://example.com/config1.json";
             var uri2 = "https://example.com/config2.json";
 
@@ -182,7 +182,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithJsonUriStrings_AfterDispose_ShouldFail()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             builder.Dispose();
 
             // Act
@@ -201,7 +201,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithEmbeddedJsonResources_ShouldAddSingleResource()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var resource = "MyApp;Config.appsettings.json";
 
             // Act
@@ -209,14 +209,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Same(builder, result.Value);
+            Assert.Same(builder, result.Unwrap());
         }
 
         [Fact]
         public void WithEmbeddedJsonResources_ShouldAddMultipleResources()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var resource1 = "MyApp;Config.appsettings.json";
             var resource2 = "MyApp;Config.appsettings.dev.json";
 
@@ -231,7 +231,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithEmbeddedJsonResources_AfterDispose_ShouldFail()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             builder.Dispose();
 
             // Act
@@ -250,7 +250,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithLocalSecrets_ShouldAddSingleSecret()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var secret = "MyApp.Secrets";
 
             // Act
@@ -258,14 +258,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Same(builder, result.Value);
+            Assert.Same(builder, result.Unwrap());
         }
 
         [Fact]
         public void WithLocalSecrets_ShouldAddMultipleSecrets()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var secret1 = "MyApp.Secrets.Dev";
             var secret2 = "MyApp.Secrets.Prod";
 
@@ -280,7 +280,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithLocalSecrets_AfterDispose_ShouldFail()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             builder.Dispose();
 
             // Act
@@ -299,7 +299,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithAdditionalConfigurations_ShouldAcceptSingleConfiguration()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var config = new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build();
 
             // Act
@@ -307,14 +307,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Same(builder, result.Value);
+            Assert.Same(builder, result.Unwrap());
         }
 
         [Fact]
         public void WithAdditionalConfigurations_ShouldAcceptMultipleConfigurations()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var config1 = new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build();
             var config2 = new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build();
 
@@ -329,7 +329,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithAdditionalConfigurations_CalledMultipleTimes_ShouldAccumulate()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var config1 = new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build();
             var config2 = new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build();
 
@@ -349,21 +349,21 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void Build_WithEmptyBuilder_ShouldSucceed()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
 
             // Act
             var result = builder.Build();
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
+            Assert.NotNull(result.Unwrap());
         }
 
         [Fact]
         public void Build_WithRawJsonStrings_ShouldCreateConfiguration()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var json = "{\"TestKey\":\"TestValue\"}";
 
             // Act
@@ -372,15 +372,15 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.Equal("TestValue", result.Value["TestKey"]);
+            Assert.NotNull(result.Unwrap());
+            Assert.Equal("TestValue", result.Unwrap()["TestKey"]);
         }
 
         [Fact]
         public void Build_WithMultipleJsonStrings_ShouldMergeConfiguration()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var json1 = "{\"Key1\":\"Value1\"}";
             var json2 = "{\"Key2\":\"Value2\"}";
 
@@ -390,15 +390,15 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("Value2", result.Value["Key2"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("Value2", result.Unwrap()["Key2"]);
         }
 
         [Fact]
         public void Build_AfterDispose_ShouldFail()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             builder.Dispose();
 
             // Act & Assert
@@ -411,7 +411,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void Build_ShouldDisposeBuilderAutomatically()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
 
             // Act
             var buildResult = builder.Build();
@@ -428,7 +428,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void Build_WithAdditionalConfiguration_ShouldMergeConfigurations()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var additionalConfig = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -443,8 +443,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("MainValue", result.Value["MainKey"]);
-            Assert.Equal("AdditionalValue", result.Value["AdditionalKey"]);
+            Assert.Equal("MainValue", result.Unwrap()["MainKey"]);
+            Assert.Equal("AdditionalValue", result.Unwrap()["AdditionalKey"]);
         }
 
         #endregion
@@ -455,7 +455,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void Dispose_ShouldAllowMultipleCalls()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
 
             // Act & Assert (should not throw)
             builder.Dispose();
@@ -467,7 +467,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void Dispose_ShouldPreventAllOperations()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             builder.Dispose();
 
             // Act
@@ -500,14 +500,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
         }
 
         [Fact]
         public void Builder_WithEmptyParameters_ShouldSucceed()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
 
             // Act
             var result = builder.WithRawJsonStrings()
@@ -584,8 +584,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.NotNull(result.Value);
-            Assert.IsType<TestConfiguration>(result.Value);
+            Assert.NotNull(result.Unwrap());
+            Assert.IsType<TestConfiguration>(result.Unwrap());
         }
 
         [Fact]
@@ -601,8 +601,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("TestData", result.Value.TestValue);
-            Assert.Equal(42, result.Value.TestNumber);
+            Assert.Equal("TestData", result.Unwrap().TestValue);
+            Assert.Equal(42, result.Unwrap().TestNumber);
         }
 
         [Fact]
@@ -699,7 +699,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("InheritedTest", result.Value.TestValue);
+            Assert.Equal("InheritedTest", result.Unwrap().TestValue);
         }
 
         [Fact]
@@ -740,8 +740,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("FluentTest", result.Value.TestValue);
-            Assert.Equal(99, result.Value.TestNumber);
+            Assert.Equal("FluentTest", result.Unwrap().TestValue);
+            Assert.Equal(99, result.Unwrap().TestNumber);
         }
 
         [Fact]
@@ -771,8 +771,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("ComplexTest", result.Value.TestValue);
-            Assert.Equal(100, result.Value.TestNumber);
+            Assert.Equal("ComplexTest", result.Unwrap().TestValue);
+            Assert.Equal(100, result.Unwrap().TestNumber);
         }
 
         #endregion
@@ -816,33 +816,33 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithAdditionalConfigurationSources_WithSingleSource_ShouldSucceed()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .Bind(b => b.WithRawJsonStrings("{\"Key\":\"Value\"}"))
                 .Bind(b => b.Build())
-                .Value;
+                .Unwrap();
 
             // Act
             var result = builder.WithAdditionalConfigurationSources(configSource);
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Same(builder, result.Value);
+            Assert.Same(builder, result.Unwrap());
         }
 
         [Fact]
         public void WithAdditionalConfigurationSources_WithMultipleSources_ShouldMergeAll()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var source1 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .Bind(b => b.WithRawJsonStrings("{\"Key1\":\"Value1\"}"))
                 .Bind(b => b.Build())
-                .Value;
+                .Unwrap();
             var source2 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .Bind(b => b.WithRawJsonStrings("{\"Key2\":\"Value2\"}"))
                 .Bind(b => b.Build())
-                .Value;
+                .Unwrap();
 
             // Act
             var result = builder.WithAdditionalConfigurationSources(source1, source2)
@@ -850,19 +850,19 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("Value2", result.Value["Key2"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("Value2", result.Unwrap()["Key2"]);
         }
 
         [Fact]
         public void WithAdditionalConfigurationSources_CombinedWithOtherMethods_ShouldAccumulate()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .Bind(b => b.WithRawJsonStrings("{\"SourceKey\":\"SourceValue\"}"))
                 .Bind(b => b.Build())
-                .Value;
+                .Unwrap();
 
             // Act
             var result = builder.WithRawJsonStrings("{\"BuilderKey\":\"BuilderValue\"}")
@@ -871,22 +871,22 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("BuilderValue", result.Value["BuilderKey"]);
-            Assert.Equal("SourceValue", result.Value["SourceKey"]);
+            Assert.Equal("BuilderValue", result.Unwrap()["BuilderKey"]);
+            Assert.Equal("SourceValue", result.Unwrap()["SourceKey"]);
         }
 
         [Fact]
         public void WithAdditionalConfigurationSources_WithAllSourceTypes_ShouldMergeEverything()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var configSource = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .Bind(b => b.WithRawJsonStrings("{\"RawKey\":\"RawValue\"}"))
                 .Bind(b => b.WithJsonUriStrings("file:///test.json"))
                 .Bind(b => b.WithEmbeddedJsonResources("TestApp;Config.json"))
                 .Bind(b => b.WithLocalSecrets("TestSecret"))
                 .Bind(b => b.Build())
-                .Value;
+                .Unwrap();
 
             // Act
             var result = builder.WithAdditionalConfigurationSources(configSource);
@@ -899,15 +899,15 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithAdditionalConfigurationSources_CalledMultipleTimes_ShouldAccumulate()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var source1 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .Bind(b => b.WithRawJsonStrings("{\"Key1\":\"Value1\"}"))
                 .Bind(b => b.Build())
-                .Value;
+                .Unwrap();
             var source2 = global::Baubit.Configuration.ConfigurationSourceBuilder.CreateNew()
                 .Bind(b => b.WithRawJsonStrings("{\"Key2\":\"Value2\"}"))
                 .Bind(b => b.Build())
-                .Value;
+                .Unwrap();
 
             // Act
             var result = builder.WithAdditionalConfigurationSources(source1)
@@ -916,8 +916,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("Value2", result.Value["Key2"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("Value2", result.Unwrap()["Key2"]);
         }
 
         #endregion
@@ -928,7 +928,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithAdditionalConfigurationsFrom_WithValidConfiguration_ShouldSucceed()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var configWithSection = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -942,14 +942,14 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("TestValue", result.Value["TestKey"]);
+            Assert.Equal("TestValue", result.Unwrap()["TestKey"]);
         }
 
         [Fact]
         public void WithAdditionalConfigurationsFrom_WithMultipleConfigurations_ShouldMergeAll()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var config1 = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -969,8 +969,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Value1", result.Value["Key1"]);
-            Assert.Equal("Value2", result.Value["Key2"]);
+            Assert.Equal("Value1", result.Unwrap()["Key1"]);
+            Assert.Equal("Value2", result.Unwrap()["Key2"]);
         }
 
         [Fact]
@@ -978,7 +978,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         {
             // Arrange - The implementation actually returns null for missing configuration sections via ValueOrDefault
             // So it doesn't throw, it just returns an empty configuration
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var configWithoutSection = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -998,7 +998,7 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
         public void WithAdditionalConfigurationsFrom_WithNestedConfiguration_ShouldExtractCorrectly()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var config = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -1013,15 +1013,15 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("localhost", result.Value["Database:Host"]);
-            Assert.Equal("5432", result.Value["Database:Port"]);
+            Assert.Equal("localhost", result.Unwrap()["Database:Host"]);
+            Assert.Equal("5432", result.Unwrap()["Database:Port"]);
         }
 
         [Fact]
         public void WithAdditionalConfigurationsFrom_CombinedWithOtherSources_ShouldMergeCorrectly()
         {
             // Arrange
-            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Value;
+            var builder = global::Baubit.Configuration.ConfigurationBuilder.CreateNew().Unwrap();
             var externalConfig = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -1036,8 +1036,8 @@ namespace Baubit.Configuration.Test.ConfigurationBuilder
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("InternalValue", result.Value["InternalKey"]);
-            Assert.Equal("ExternalValue", result.Value["ExternalKey"]);
+            Assert.Equal("InternalValue", result.Unwrap()["InternalKey"]);
+            Assert.Equal("ExternalValue", result.Unwrap()["ExternalKey"]);
         }
 
         #endregion
